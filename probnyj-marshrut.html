@@ -118,7 +118,7 @@ tr:last-child td{border-bottom:0}
 .poster.b .c{font-size:11px;opacity:.7;margin-top:10px}
 .timer{font:600 40px var(--f-mono);color:var(--accent);text-align:center}
 /* демо: формы */
-.mini-form{background:var(--card);border-radius:10px;padding:18px;max-width:320px;display:flex;flex-direction:column}
+.mini-form{background:var(--card);border-radius:10px;padding:18px;width:100%;max-width:320px;display:flex;flex-direction:column}
 .mini-form .lbl{font-size:13px;color:var(--muted)}
 .mini-form .inp{height:36px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
 .dots{display:grid;grid-template-columns:repeat(6,16px);column-gap:14px;justify-content:center;padding:10px}
@@ -295,6 +295,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
 <h4>1. Близость</h4>
 <div class="rule"><small>ПРАВИЛО</small>Что стоит рядом, воспринимается как группа. Расстояние внутри группы должно быть заметно меньше, чем между группами, хотя бы в полтора-два раза.</div>
 <p><b>Почему:</b> мозг группирует близкие элементы автоматически, ещё до того, как человек начал думать. Это самый простой способ навести порядок: не нужны ни рамки, ни цвет.</p>
+<p>Правило работает на всех уровнях. Например, у карточек товаров есть внутренние отступы (от края карточки до текста) и расстояние между самими карточками. Если внутри карточки отступ больше, чем промежуток между карточками, соседние карточки начинают «слипаться» друг с другом: глаз объединяет край одной с краем другой. Поэтому промежуток между карточками должен быть не меньше их внутренних отступов.</p>
 <div class="demo">
   <div class="demo-title">Подпись к какому полю?</div>
   <p class="demo-sub">Двигай отступы и смотри, когда подпись «Почта» начинает казаться частью верхнего поля.</p>
@@ -318,7 +319,50 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
 
 <h4>3. Баланс</h4>
 <div class="rule"><small>ПРАВИЛО</small>У каждого элемента есть визуальный вес. Композиция не должна заваливаться в одну сторону без причины.</div>
-<p><b>Почему:</b> тяжелее кажется то, что крупнее, темнее, ярче, детальнее и стоит в одиночестве. Работает как качели: большой элемент близко к центру уравновешивается маленьким, но тёмным у края. Симметрия даёт спокойствие и торжественность, уравновешенная асимметрия — движение. Ещё одна деталь: объект ровно в геометрическом центре кажется опущенным, поэтому главное ставят чуть выше середины.</p>
+<p><b>Почему:</b> глаз воспринимает картинку почти как предмет, который может упасть. Если весь вес собран в одном углу, кажется, что композиция «заваливается», и смотреть на неё неспокойно.</p>
+
+<p><b>Что делает элемент тяжелее:</b></p>
+<ul>
+  <li><b>Размер:</b> большое тяжелее маленького.</li>
+  <li><b>Контраст с фоном:</b> на белом фоне тёмное тяжелее светло-серого того же размера.</li>
+  <li><b>Цвет:</b> яркое тяжелее приглушённого.</li>
+  <li><b>Детали:</b> фото или узор тяжелее плоской заливки.</li>
+  <li><b>Одиночество:</b> маленький элемент в большом пустом поле притягивает взгляд сильнее, чем такой же в толпе.</li>
+  <li><b>Смысл:</b> лица, цифры и текст притягивают внимание сильнее абстрактных фигур.</li>
+</ul>
+
+<p><b>Принцип рычага (качели).</b> Представь качели: тяжёлый ребёнок садится ближе к середине, лёгкий — на самый край, и качели выравниваются. В композиции так же: крупный тяжёлый элемент ставят ближе к центру, а маленький уравновешивает его, если стоит далеко от центра. Поэтому в асимметричной композиции маленький тёмный акцент часто уходит к краю.</p>
+
+<div class="demo">
+  <div class="demo-title">Визуальные весы</div>
+  <p class="demo-sub">Слева большой серый блок. Подбери положение, размер и тон маленького блока справа, чтобы качели выровнялись. Модель упрощённая: вес = площадь × тёмность × расстояние до центра.</p>
+  <div class="bal-frame" id="bal">
+    <div class="axis"></div>
+    <div class="blk" id="bal-big"></div>
+    <div class="blk" id="bal-small"></div>
+  </div>
+  <div class="beam-wrap"><div class="beam" id="beam"></div><div class="fulcrum"></div></div>
+  <div class="controls">
+    <label>Положение <input type="range" id="bal-x" min="54" max="94" value="70"></label>
+    <label>Размер <input type="range" id="bal-s" min="10" max="34" value="16"></label>
+    <label>Тон <input type="range" id="bal-d" min="20" max="100" value="100"></label>
+  </div>
+  <div class="verdict" id="bal-v"></div>
+</div>
+
+<p><b>Симметрия и асимметрия.</b> Симметричная композиция, где левая и правая половины зеркальны, выглядит спокойной, устойчивой, торжественной. Асимметричная, где половины разные, но веса уравновешены, выглядит живее и динамичнее. Обе правильные, выбор зависит от настроения. А намеренный дисбаланс тоже бывает приёмом: он создаёт напряжение. Главное, чтобы это было решением, а не случайностью.</p>
+
+<p><b>Оптический центр.</b> Объект, поставленный ровно в геометрический центр, кажется немного опущенным. Глазу центр видится чуть выше середины. Поэтому заголовок на обложке или иконку на пустом экране обычно поднимают немного выше центра.</p>
+<div class="demo">
+  <div class="demo-title">Какой квадрат стоит по центру?</div>
+  <p class="demo-sub">Выбери, где квадрат кажется ровно посередине по вертикали.</p>
+  <div class="oc">
+    <div><div class="fr"><div class="sq" style="top:33%"></div></div><div class="cap">А</div></div>
+    <div><div class="fr"><div class="sq" style="top:29%"></div></div><div class="cap">Б</div></div>
+  </div>
+  <div class="opts" id="oc-opts"><button class="opt" data-a="a">А</button><button class="opt" data-a="b">Б</button><button class="opt" data-a="s">Одинаково</button></div>
+  <div class="explain" id="oc-res"></div>
+</div>
 
 <h4>4. Пустое пространство</h4>
 <div class="rule"><small>ПРАВИЛО</small>Пустота — такой же элемент, как текст и картинки. Её распределяют по важности: меньше внутри групп, больше между ними, больше всего вокруг главного.</div>
@@ -800,6 +844,37 @@ document.querySelectorAll('.mq').forEach(box=>{
     row.nextElementSibling.textContent=Q[i][3];
   });
 });
+/* 1.2 весы */
+(function(){
+  const big=$('#bal-big'), sm=$('#bal-small'), x=$('#bal-x'), s=$('#bal-s'), d=$('#bal-d');
+  const BIG={cx:32,size:30,dark:.45};
+  function tone(t){return `color-mix(in srgb, var(--ink) ${Math.round(t*100)}%, var(--card))`}
+  big.style.width=BIG.size+'%'; big.style.aspectRatio='1'; big.style.left=(BIG.cx-BIG.size/2)+'%'; big.style.background=tone(BIG.dark);
+  function upd(){
+    const cx=+x.value, size=+s.value, dark=+d.value/100;
+    sm.style.width=size+'%'; sm.style.aspectRatio='1'; sm.style.left=(cx-size/2)+'%'; sm.style.background=tone(dark);
+    if(cx+size/2>98) sm.style.left=(98-size)+'%';
+    const realCx=Math.min(cx,98-size/2);
+    const mb=BIG.size*BIG.size*BIG.dark*(50-BIG.cx);
+    const ms=size*size*dark*(realCx-50);
+    const net=(ms-mb)/mb;
+    const ang=Math.max(-9,Math.min(9,net*9));
+    $('#beam').style.transform=`rotate(${ang}deg)`;
+    const v=$('#bal-v');
+    if(Math.abs(net)<.12){v.className='verdict good';v.textContent='Равновесие. Заметь: маленький блок справа может быть в несколько раз меньше большого, если он темнее и дальше от центра.'}
+    else if(net<0){v.className='verdict bad';v.textContent='Перевешивает левая сторона. Отодвинь маленький блок к краю, сделай его крупнее или темнее.'}
+    else{v.className='verdict bad';v.textContent='Теперь перевешивает правая. Приблизь блок к центру, уменьши или осветли.'}
+  }
+  [x,s,d].forEach(e=>e.oninput=upd); upd();
+})();
+
+/* 1.2 оптический центр */
+$$('#oc-opts .opt').forEach(b=>b.onclick=()=>{
+  $$('#oc-opts .opt').forEach(x=>{x.disabled=true; if(x.dataset.a==='b')x.classList.add('right')});
+  if(b.dataset.a!=='b')b.classList.add('wrong');
+  $('#oc-res').textContent='В кадре А квадрат стоит точно в геометрическом центре, и обычно он кажется опущенным. В кадре Б он поднят примерно на 4% высоты кадра и чаще воспринимается как стоящий по центру. Если тебе показалось иначе, это нормально: эффект небольшой и зависит от формата. Но в работе стоит проверять центрирование глазом, а не только кнопкой выравнивания.';
+});
+
 </script>
 </body>
 </html>
