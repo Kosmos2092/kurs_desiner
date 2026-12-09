@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 2. Сетки и ритм</title>
+<meta name="claude:search" content="Учебная глава курса по дизайну о сетках и ритме: колонки и Layout guide в Figma, шаг 8 и система отступов, модульная сетка, ритм, адаптив, стили сетки. Интерактивные демо с переключателями, калькулятор колонок, короткие тесты и чек-лист практических заданий. Светлая страница-конспект с оглавлением слева и словариком.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f6f8; --card:#ffffff; --ink:#15181d; --muted:#596170; --line:#dde2e8;
+  --accent:#2f56e0; --tint:#e9eefd; --bad:#c43d2c; --badt:#fbe9e6; --good:#1d7f55; --goodt:#e3f3ea;
+  --demo:#eceff3; --col:rgba(196,61,44,.13);
+  --f-display:"Unbounded", "Golos Text", system-ui, sans-serif;
+  --f-body:"Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111419; --card:#191d24; --ink:#e7eaef; --muted:#9aa3b1; --line:#2a303a;
+    --accent:#86a0ff; --tint:#1d2538; --bad:#ff7d6a; --badt:#3a201c; --good:#55c690; --goodt:#16302a;
+    --demo:#20252e; --col:rgba(255,125,106,.16); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body)}
+a{color:var(--accent)}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.2;margin:0}
+h1{font:700 clamp(28px,4.2vw,42px)/1.12 var(--f-display);letter-spacing:-.01em}
+h2{font:700 clamp(22px,3vw,30px)/1.2 var(--f-display);margin-top:8px}
+h3{font-size:22px;font-weight:700;margin-top:48px}
+h4{font-size:17px;font-weight:700;margin-top:24px}
+p,ul,ol{margin:12px 0}
+li{margin:6px 0}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+nav.toc b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--tint)}
+nav.toc .prog{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding:0 8px}
+main{max-width:760px}
+.kicker{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.lead{font-size:19px;color:var(--muted);max-width:62ch}
+.chapter{border-top:2px solid var(--ink);padding-top:24px;margin-top:56px}
+.chapter-num{font:600 13px var(--f-mono);color:var(--accent)}
+.topic{scroll-margin-top:16px}
+.rule{background:var(--tint);border-left:4px solid var(--accent);padding:16px 20px;border-radius:0 10px 10px 0;margin:20px 0;font-weight:500}
+.rule small{display:block;font:600 12px var(--f-mono);color:var(--accent);margin-bottom:6px;letter-spacing:.04em}
+.label{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:28px 0 4px;display:block}
+.note{font-size:15px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px 16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:20px 0}
+.demo-title{font-weight:700;margin-bottom:4px}
+.demo-sub{font-size:14px;color:var(--muted);margin:0 0 14px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:14px 0 4px;font-size:15px}
+.controls label{display:flex;align-items:center;gap:8px}
+.controls input[type=range]{width:150px;accent-color:var(--accent)}
+.mono{font-family:var(--f-mono);font-size:13px}
+.verdict{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:15px}
+.verdict.good{background:var(--goodt);color:var(--good)}
+.verdict.bad{background:var(--badt);color:var(--bad)}
+.verdict.mid{background:var(--tint);color:var(--accent)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stage{background:var(--demo);border-radius:10px;padding:16px;overflow:hidden}
+button{font:inherit}
+.btn{font:600 15px var(--f-body);background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--card);color:var(--ink);border:0;border-right:1px solid var(--line);padding:7px 12px;font-size:14px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#0d1220}}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,nav a:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt{font:500 15px var(--f-body);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--accent)}
+.opt.right{background:var(--goodt);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--badt);border-color:var(--bad);color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mistakes li::marker{color:var(--bad)}
+.figma{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+.figma ol{padding-left:22px}
+.practice{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:16px 20px;margin:20px 0}
+.practice label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.practice input{margin-top:5px;width:18px;height:18px;accent-color:var(--good);flex:none}
+.practice h4{margin-top:18px}
+.practice h4:first-of-type{margin-top:6px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0 12px;background:var(--paper)}
+details summary{cursor:pointer;font-weight:600;font-size:15px}
+details ol,details ul{padding-left:22px;font-size:15px}
+.crit{border-left:4px solid var(--good);background:var(--goodt);padding:10px 16px;border-radius:0 10px 10px 0;margin:10px 0;font-size:15px}
+.crit b{color:var(--good)}
+.crit ul{margin:6px 0;padding-left:20px}
+.crit .no{color:var(--muted);margin-top:6px}
+.hands{border:2px dashed var(--accent);border-radius:12px;padding:14px 18px;margin:16px 0;background:var(--tint)}
+.hands .label{margin-top:0;color:var(--accent)}
+.badge{display:inline-block;font:600 11px var(--f-mono);padding:2px 8px;border-radius:99px;background:var(--demo);color:var(--muted);margin-left:6px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tablewrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.quiz-item{border-top:1px solid var(--line);padding:14px 0}
+.quiz-item:first-child{border-top:0}
+.explain{font-size:15px;margin-top:8px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:64px;padding-top:20px}
+/* демо: сетка над макетом */
+.site{position:relative;background:var(--card);border-radius:8px;padding:18px 4%;display:grid;grid-template-columns:repeat(12,1fr);column-gap:2%;row-gap:12px;border:1px solid var(--line)}
+.site .el{background:var(--demo);border-radius:4px;transition:transform .25s, margin .25s;position:relative;z-index:1}
+.site .el.dark{background:var(--ink)}
+.site .el.acc{background:var(--accent)}
+.cols-ov{position:absolute;inset:0;padding:0 4%;display:grid;grid-template-columns:repeat(12,1fr);column-gap:2%;pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.cols-ov span{background:var(--col)}
+.cols-ov.on{opacity:1}
+/* калькулятор колонок */
+.calc-frame{position:relative;height:110px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.calc-frame .c{position:absolute;top:0;bottom:0;background:var(--col);border-left:1px solid rgba(196,61,44,.35);border-right:1px solid rgba(196,61,44,.35)}
+.calc-out{font:600 15px var(--f-mono);margin-top:10px}
+/* карточка книги */
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:12px;width:250px;padding:16px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+.bcard .cover{aspect-ratio:3/4;border-radius:6px;background:linear-gradient(150deg,#d8c3a5,#8e6e53)}
+.bcard .t{font-weight:700;font-size:16px;line-height:1.25}
+.bcard .a{font-size:13px;color:var(--muted);line-height:1.3}
+.bcard .p{font-size:13px;color:var(--muted);line-height:1.4}
+.bcard .b{background:var(--ink);color:var(--card);text-align:center;border-radius:8px;padding:8px;font-weight:600;font-size:14px}
+.bcard .gap{position:relative}
+.gapnum{position:absolute;right:-56px;font:600 11px var(--f-mono);color:var(--bad);white-space:nowrap}
+/* ритм */
+.rhythm{display:flex;gap:10px;align-items:flex-end;height:120px;padding:10px;background:var(--card);border-radius:8px;border:1px solid var(--line)}
+.rhythm div{flex:1;background:var(--muted);border-radius:4px;transition:all .25s}
+/* адаптив */
+.adapt-wrap{display:flex;justify-content:center}
+.adapt{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;transition:width .3s;display:grid;column-gap:10px;row-gap:10px}
+.adapt .card{background:var(--demo);border-radius:6px;height:54px;position:relative;display:flex;align-items:center;justify-content:center;font:600 12px var(--f-mono);color:var(--muted)}
+.adapt .ov{position:absolute;inset:0;padding:14px;display:grid;column-gap:10px;pointer-events:none;z-index:2}
+.adapt .ov span{background:var(--col)}
+/* модульная */
+.modsvg{display:block;margin:0 auto;max-width:280px;width:100%}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:16px;padding:20px 16px 64px}
+  nav.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+}
+@media (max-width:560px){.pair{grid-template-columns:1fr}.controls input[type=range]{width:120px}.gapnum{display:none}}
+a.term{color:inherit;text-decoration:underline dotted;text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1.5px}
+a.term:hover{color:var(--accent)}
+dl.gloss{margin:16px 0}
+dl.gloss dt{font-weight:700;margin-top:16px;scroll-margin-top:16px;padding:2px 8px;margin-left:-8px;border-radius:6px}
+dl.gloss dt:target{background:var(--tint)}
+dl.gloss dd{margin:2px 0 0 0}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Оглавление">
+  <a href="index.html">← Все страницы</a>
+  <b>Глава 2. Сетки и ритм</b>
+  <a href="#t1">2.1. Зачем сетка</a>
+  <a href="#t2">2.2. Колонки в Figma</a>
+  <a href="#t3">2.3. Шаг 8 и система отступов</a>
+  <a href="#t4">2.4. Модульная сетка</a>
+  <a href="#t5">2.5. Ритм</a>
+  <a href="#t6">2.6. Адаптив</a>
+  <a href="#t7">2.7. Стиль сетки</a>
+  <a href="#t8">2.8. Решение, а не шаблон</a>
+  <b>Практика</b>
+  <a href="#prak">Задания главы</a>
+  <div class="prog" id="prog">Практика: 0 из 0</div>
+  <b>Справка</b>
+  <a href="#gloss">Словарик</a>
+</nav>
+
+<main>
+<header>
+  <div class="kicker">Курс «Дизайн с нуля» · часть 1 · база визуального дизайна</div>
+  <h1>Глава 2. Сетки и ритм</h1>
+  <p class="lead">Как перестать двигать элементы на глаз «сюда-туда» и начать ставить их на общие линии и в понятную систему отступов. И как сделать так, чтобы страница не была ни монотонной, ни хаотичной.</p>
+  <p class="note">Что понадобится из прошлого: близость и пустое пространство из главы 1 (в пробном маршруте — этап 2), Auto Layout и вложенный Auto Layout (ты делала его на первом экране Bookworm). Как устроена глава: сначала теория по темам с примерами и тестами, в конце — все задания одним чек-листом. Подробные шаги по Figma спрятаны в раскрывающиеся блоки, чтобы не мешали.</p>
+</header>
+
+<!-- 2.1 -->
+<section class="chapter topic" id="t1">
+<div class="chapter-num">2.1</div>
+<h2>Зачем сетка</h2>
+<div class="rule"><small>ПРАВИЛО</small>Элементы на странице встают на общие невидимые линии. <a class="term" href="#g-setka" title="Набор невидимых направляющих — колонок, строк, полей, — по которым расставляют элементы макета.">Сетка</a> — это заранее договорённые линии, по которым всё выравнивается, вместо того чтобы каждый элемент стоял «сам по себе».</div>
+<p><b>Почему работает:</b> помнишь принцип непрерывности из главы 1? Глаз ведёт линию дальше, чем она нарисована. Если левые края заголовка, текста и кнопки стоят на одной вертикали, глаз видит эту вертикаль и читает их как одну колонку, без рамок и подложек. Если края сдвинуты на 5–10 пикселей, линии нет, и макет выглядит «немного кривым», даже когда человек не может объяснить почему.</p>
+<p>Вторая причина — договорённость, и честно скажу, что это не про восприятие, а про удобство. Сетка экономит решения: тебе не нужно каждый раз думать, на сколько отодвинуть блок, у тебя есть готовые варианты. И с сеткой проще передавать макет: разработчик видит систему, а не сорок случайных чисел.</p>
+
+<div class="demo">
+  <div class="demo-title">Тот же макет — с сеткой и без</div>
+  <p class="demo-sub">Сначала включи колонки и посмотри, что стоит мимо. Потом выровняй.</p>
+  <div class="stage">
+    <div class="site" id="site">
+      <div class="cols-ov" id="ov"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <label><input type="checkbox" id="show-cols"> Показать колонки</label>
+    <label><input type="checkbox" id="snap"> Выровнять по сетке</label>
+  </div>
+  <div class="verdict" id="site-v"></div>
+</div>
+
+<p>Важная оговорка: <b>сетка не делает макет хорошим.</b> Она отвечает на вопрос «где стоят края», но не на вопрос «что здесь главное». Это всё ещё решаешь ты, по задаче. Ровно выстроенный по сетке скучный макет — частая история.</p>
+
+<h4>Частые ошибки</h4>
+<ul class="mistakes">
+  <li>Сетка включена, но элементы стоят «почти» на линиях: в 3–7 пикселях от них. Это хуже, чем без сетки: видно, что старались, но промахнулись.</li>
+  <li>Выравнивание по разным краям в одном блоке: заголовок по левому краю колонки, текст по центру, кнопка по правому.</li>
+  <li>Сетка как клетка: страх отойти от неё хоть раз. Сознательно выйти за сетку можно, если это решение (подробнее в 2.8).</li>
+</ul>
+<div class="demo mq" data-q="why"></div>
+</section>
+
+<!-- 2.2 -->
+<section class="chapter topic" id="t2">
+<div class="chapter-num">2.2</div>
+<h2>Колонки в Figma</h2>
+<div class="rule"><small>ПРАВИЛО</small>Колоночная сетка описывается четырьмя числами: ширина фрейма, количество <a class="term" href="#g-kolonka" title="Вертикальная полоса сетки, на которую ставят элементы. Элемент занимает одну или несколько колонок.">колонок</a>, <a class="term" href="#g-polya" title="Margin: расстояние от края фрейма до первой и последней колонки.">поля</a> по краям и <a class="term" href="#g-gutter" title="Промежуток между соседними колонками. По-английски gutter.">гаттер</a> (промежуток между колонками). Ширину колонки Figma считает сама.</div>
+<p><b>Как это считается:</b> из ширины фрейма вычитаем два поля и все промежутки, остаток делим на число колонок.</p>
+<p class="mono" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px">колонка = (ширина − 2 × поле − гаттер × (колонок − 1)) ÷ колонок</p>
+<p>Элемент обычно занимает целое число колонок <b>вместе с гаттерами между ними</b>. Например, блок «на 4 колонки» — это 4 колонки и 3 промежутка между ними.</p>
+
+<div class="demo">
+  <div class="demo-title">Калькулятор колонок</div>
+  <p class="demo-sub">Покрути числа и посмотри, как меняется сетка. Попробуй 1440 / 12 / 64 / 32 — эту сетку возьмём в задании.</p>
+  <div class="calc-frame" id="cf"></div>
+  <div class="controls">
+    <label>Ширина <input type="range" id="cw" min="360" max="1920" step="1" value="1440"><span class="mono" id="cw-v"></span></label>
+    <label>Колонок <input type="range" id="cn" min="1" max="16" value="12"><span class="mono" id="cn-v"></span></label>
+    <label>Поля <input type="range" id="cm" min="0" max="160" step="4" value="64"><span class="mono" id="cm-v"></span></label>
+    <label>Гаттер <input type="range" id="cg" min="0" max="48" step="4" value="32"><span class="mono" id="cg-v"></span></label>
+  </div>
+  <div class="calc-out" id="c-out"></div>
+  <div class="verdict mid" id="c-v"></div>
+</div>
+
+<h4>Почему чаще всего 12 колонок на компьютере и 4 на телефоне</h4>
+<p>Это договорённость, а не закон восприятия. 12 делится на 2, 3, 4 и 6, поэтому на 12 колонках легко собрать и две половины, и три карточки, и четыре. На телефоне ширина маленькая, 12 колонок там получились бы по 15–20 пикселей, и пользы от них мало, поэтому берут 4. Встречаются и 8, 10, 16 колонок: сетку выбирают под контент.</p>
+
+<h4>Где это в Figma</h4>
+<p>В Figma колоночная сетка называется <a class="term" href="#g-layout-guide" title="Настройка фрейма в Figma, которая рисует поверх него колонки, строки или клетку. Раньше называлась Layout grid. Это только подсказка для глаз: на элементы она сама не влияет.">Layout guide</a> (в старых уроках и в курсе Contented — Layout grid, это одно и то же). Она бывает трёх видов: равномерная клетка (Grid), колонки (Columns) и строки (Rows). У колонок есть тип:</p>
+<div class="tablewrap"><table>
+<tr><th>Тип</th><th>Что делает</th><th>Когда брать</th></tr>
+<tr><td><b>Stretch</b></td><td>Колонки растягиваются вместе с фреймом. Задаёшь поля и гаттер, ширину колонки Figma считает.</td><td>Почти всегда: сайты и экраны, которые тянутся на разную ширину.</td></tr>
+<tr><td><b>Center</b></td><td>Колонки фиксированной ширины стоят по центру. При растягивании фрейма растут только поля.</td><td>Сайт с ограниченной шириной контента: на широком мониторе контент стоит по центру, а по бокам пусто.</td></tr>
+<tr><td><b>Left / Right</b></td><td>Колонки фиксированной ширины прижаты к краю с отступом (Offset).</td><td>Редко: например, боковая панель фиксированной ширины.</td></tr>
+</table></div>
+<p>Сетку можно включать и выключать для всех фреймов сразу: <b>Shift+G</b>. Элементы примагничиваются к краям колонок, когда двигаешь их рядом. Это и есть главный смысл: тянешь блок, и он сам встаёт на линию.</p>
+<p class="note">Не путай с <b>Grid в Auto Layout</b>. Это другая функция: она сама раскладывает содержимое по ячейкам и перестраивает его. А Layout guide — только подсказка для глаз, на элементы она не влияет. Grid в Auto Layout разберём в главе 7.</p>
+
+<h4>Частые ошибки</h4>
+<ul class="mistakes">
+  <li>Ставить элемент между колонками: его край попадает в гаттер.</li>
+  <li>Поля меньше гаттера. Тогда контент у края выглядит прижатым, а между колонками просторнее, чем снаружи.</li>
+  <li>Разная сетка на соседних экранах одного проекта. При переходе между страницами контент «прыгает».</li>
+</ul>
+<div class="demo mq" data-q="cols"></div>
+</section>
+
+<!-- 2.3 -->
+<section class="chapter topic" id="t3">
+<div class="chapter-num">2.3</div>
+<h2>Шаг 8 и система отступов</h2>
+<div class="rule"><small>ПРАВИЛО</small>Отступы берут не из головы каждый раз, а из короткой <a class="term" href="#g-shkala" title="Заранее выбранный набор отступов, из которого берут все расстояния в макете, например 4, 8, 16, 24, 32, 48, 64.">шкалы отступов</a>. Самая распространённая — с <a class="term" href="#g-shag8" title="Договорённость брать размеры и отступы кратными 8: 8, 16, 24, 32… Для мелких расстояний допускают 4.">шагом 8</a>: 8, 16, 24, 32, 48, 64. Для мелочей допускают 4.</div>
+<p><b>Почему 8 — это в основном договорённость.</b> Есть и практическая причина: экраны бывают с разной плотностью пикселей, и макет при выводе умножают на 1,5, 2 или 3. Числа, кратные 8, при этом остаются целыми (8 × 1,5 = 12), и края не размываются. Но главная польза — ограничение. Когда вариантов пять, а не сто, проще решить и проще повторить одно и то же решение по всему макету.</p>
+<p><b>А что тут от восприятия</b> — это близость из главы 1. Шкала не отменяет главного правила: <b>связанное ближе, несвязанное дальше.</b> Шкала просто даёт ступеньки, на которых это правило удобно соблюдать. Ориентир тот же, что ты уже знаешь: между группами в 2–3 раза больше, чем внутри группы.</p>
+
+<div class="demo">
+  <div class="demo-title">Карточка книги: три способа расставить отступы</div>
+  <p class="demo-sub">Справа от карточки видно, какие отступы стоят. Переключай режимы.</p>
+  <div class="stage" style="padding:20px 70px 20px 20px">
+    <div class="bcard" id="bcard">
+      <div class="cover"></div>
+      <div class="gap" data-i="0"></div><div class="t">Мастер и Маргарита</div>
+      <div class="gap" data-i="1"></div><div class="a">Михаил Булгаков</div>
+      <div class="gap" data-i="2"></div><div class="p">Роман о любви, свободе и о том, что рукописи не горят.</div>
+      <div class="gap" data-i="3"></div><div class="b">В подборку</div>
+    </div>
+  </div>
+  <div class="controls"><div class="seg" id="sp-seg">
+    <button data-m="eye" aria-pressed="true">На глаз</button>
+    <button data-m="same" aria-pressed="false">Везде одинаково</button>
+    <button data-m="scale" aria-pressed="false">Шкала 8</button>
+  </div></div>
+  <div class="verdict" id="sp-v"></div>
+</div>
+
+<h4>Вложенный Auto Layout — отступы по уровням</h4>
+<p>В одном Auto Layout <a class="term" href="#g-gap" title="Отступ между соседними элементами внутри Auto Layout. Он один для всех элементов этого Auto Layout.">Gap</a> одинаковый для всех элементов. Поэтому разные отступы делают вложенностью: внутренняя группа с маленьким Gap лежит во внешней с большим. Ты уже сделала это на первом экране Bookworm: «заголовок + пояснение» плотнее, кнопка отдельно. Теперь то же самое, но числа берутся из шкалы:</p>
+<div class="tablewrap"><table>
+<tr><th>Уровень</th><th>Пример</th><th>Отступ из шкалы</th></tr>
+<tr><td>Внутри пары</td><td>Подпись и поле, автор под названием</td><td>4–8</td></tr>
+<tr><td>Внутри блока</td><td>Заголовок и пояснение</td><td>16–24</td></tr>
+<tr><td>Между блоками в секции</td><td>Текст и кнопка</td><td>32–48</td></tr>
+<tr><td>Между секциями страницы</td><td>Первый экран и подборки</td><td>64–128</td></tr>
+</table></div>
+<p class="note">Это ориентир, а не таблица для заучивания. Цифры зависят от размера шрифта и плотности макета. Главное — чтобы каждый следующий уровень был заметно больше предыдущего.</p>
+<p>Внутренние отступы контейнера (кнопки, карточки) называются <a class="term" href="#g-padding" title="Внутренний отступ: от края контейнера (кнопки, карточки, фрейма с Auto Layout) до его содержимого.">Padding</a>. Они тоже берутся из шкалы. Это ровно то, чего не хватало строкам в твоей пробе А.</p>
+
+<h4>Частые ошибки</h4>
+<ul class="mistakes">
+  <li>Шкала есть, но все отступы одинаковые, например везде 16. Шкала соблюдена, близость нарушена.</li>
+  <li>Случайные числа рядом со шкалой: 15, 17, 23. Глаз их не различит, но в макете накапливается беспорядок, и следующий элемент уже не к чему приравнять.</li>
+  <li>Подгонять отступы стрелками до «вроде нормально», вместо того чтобы взять соседнюю ступеньку шкалы.</li>
+</ul>
+<div class="demo mq" data-q="spacing"></div>
+</section>
+
+<!-- 2.4 -->
+<section class="chapter topic" id="t4">
+<div class="chapter-num">2.4</div>
+<h2>Модульная сетка</h2>
+<div class="rule"><small>ПРАВИЛО</small>Если к колонкам добавить строки, получится <a class="term" href="#g-modul" title="Сетка из колонок и строк. Ячейка на их пересечении называется модулем, элементы занимают целое число модулей.">модульная сетка</a>: страница делится на прямоугольные ячейки-модули, и элементы занимают целое число модулей по ширине и по высоте.</div>
+<p><b>Где полезна:</b> там, где важна не только горизонталь, но и вертикаль. Это постеры, обложки, журнальные развороты, галереи карточек, дашборды. В интерфейсах высоту обычно задаёт содержимое, поэтому строки там используют реже, а в постере ты сама решаешь, где что стоит по высоте, и строки очень помогают.</p>
+<div class="demo">
+  <div class="demo-title">Постер на модульной сетке 4 × 6</div>
+  <p class="demo-sub">Заголовок занимает 4 × 2 модуля, картинка — 3 × 3, текст — 1 × 2. Все края совпадают с линиями сетки, хотя элементы разного размера.</p>
+  <svg class="modsvg" viewBox="0 0 280 400" role="img" aria-label="Постер на модульной сетке">
+    <rect width="280" height="400" fill="var(--card)" stroke="var(--line)"/>
+    <g id="mod-grid"></g>
+    <rect x="20" y="20" width="240" height="108" rx="3" fill="var(--ink)"/>
+    <rect x="20" y="144" width="176" height="172" rx="3" fill="var(--accent)" opacity=".85"/>
+    <rect x="212" y="144" width="48" height="108" rx="3" fill="var(--muted)" opacity=".7"/>
+    <rect x="20" y="332" width="112" height="48" rx="3" fill="var(--muted)" opacity=".5"/>
+  </svg>
+  <div class="controls"><label><input type="checkbox" id="mod-show" checked> Показать модули</label></div>
+</div>
+<p>В Figma модульная сетка — это два Layout guide на одном фрейме: Columns и Rows. Их можно включать вместе.</p>
+<div class="demo mq" data-q="mod"></div>
+</section>
+
+<!-- 2.5 -->
+<section class="chapter topic" id="t5">
+<div class="chapter-num">2.5</div>
+<h2>Ритм</h2>
+<div class="rule"><small>ПРАВИЛО</small><a class="term" href="#g-ritm" title="Повторение элементов, расстояний или блоков с понятной закономерностью. Делает страницу предсказуемой и помогает её «прочитать».">Ритм</a> — это повторение с закономерностью: одинаковые расстояния, повторяющиеся блоки, чередование. Ритм делает страницу предсказуемой, а <a class="term" href="#g-akcent" title="Элемент, который намеренно выбивается из ритма, чтобы привлечь внимание.">акцент</a> — намеренный сбой ритма — показывает, где главное.</div>
+<p><b>Почему:</b> глаз любит закономерности. Когда он понял правило («карточки идут через равные промежутки»), он перестаёт тратить силы на каждую и легко сканирует страницу. Но если сбоя нет нигде, взгляду не за что зацепиться, и всё сливается в обои. А если всё разное, глаз не находит закономерности и устаёт.</p>
+<div class="demo">
+  <div class="demo-title">Четыре состояния ритма</div>
+  <p class="demo-sub">Представь, что это ряд блоков на странице.</p>
+  <div class="rhythm" id="rh"></div>
+  <div class="controls"><div class="seg" id="rh-seg">
+    <button data-m="mono" aria-pressed="true">Монотонно</button>
+    <button data-m="alt" aria-pressed="false">Чередование</button>
+    <button data-m="acc" aria-pressed="false">Ритм + акцент</button>
+    <button data-m="chaos" aria-pressed="false">Хаос</button>
+  </div></div>
+  <div class="verdict" id="rh-v"></div>
+</div>
+<h4>Виды ритма на странице</h4>
+<ul>
+  <li><b>Повтор:</b> одинаковые карточки с одинаковыми промежутками. Основа любого списка и каталога.</li>
+  <li><b>Чередование:</b> секции сайта меняются по закономерности, например «текст слева — картинка справа», потом наоборот. Или светлая секция, тёмная, светлая.</li>
+  <li><b>Акцент:</b> один элемент выбивается размером, цветом или положением. Работает, только если он один или их очень мало.</li>
+  <li><b>Вертикальный ритм текста:</b> строки и абзацы стоят на равных шагах. Подробно в главе 4 про типографику, сейчас достаточно знать, что такое бывает.</li>
+</ul>
+<h4>Частые ошибки</h4>
+<ul class="mistakes">
+  <li>Три акцента на одном экране. Акцентов больше нет, есть шум.</li>
+  <li>Расстояния между секциями разные без причины: 80, 120, 64, 96. Ритм ломается, и это читается как небрежность.</li>
+  <li>Чередование ради чередования: секции прыгают влево-вправо, хотя контент этого не требует.</li>
+</ul>
+<div class="demo mq" data-q="rhythm"></div>
+</section>
+
+<!-- 2.6 -->
+<section class="chapter topic" id="t6">
+<div class="chapter-num">2.6</div>
+<h2>Адаптив: как сетка перестраивается</h2>
+<div class="rule"><small>ПРАВИЛО</small>На разной ширине экрана сетка разная: меньше колонок, меньше поля и гаттеры. Элементы при этом занимают другое число колонок, и раскладка перестраивается. Это называется <a class="term" href="#g-adaptiv" title="Подход, при котором макет перестраивается под ширину экрана: компьютер, планшет, телефон.">адаптив</a>.</div>
+<p>Ширины, на которых сетка меняется, называются <a class="term" href="#g-brejkpoint" title="Ширина экрана, на которой макет переключается на другую сетку и раскладку. От английского breakpoint — «точка перелома».">брейкпоинты</a>. Например: телефон — 4 колонки, планшет — 8, компьютер — 12. Карточка «на 4 колонки» на компьютере стоит по три в ряд, на планшете — по две, на телефоне — одна во всю ширину.</p>
+<div class="demo">
+  <div class="demo-title">Шесть карточек на трёх экранах</div>
+  <p class="demo-sub">Каждая карточка всегда занимает 4 колонки. Меняется только сетка.</p>
+  <div class="controls" style="margin-top:0"><div class="seg" id="ad-seg">
+    <button data-m="12" aria-pressed="true">Компьютер · 12</button>
+    <button data-m="8" aria-pressed="false">Планшет · 8</button>
+    <button data-m="4" aria-pressed="false">Телефон · 4</button>
+  </div></div>
+  <div class="stage" style="margin-top:12px"><div class="adapt-wrap"><div class="adapt" id="ad"></div></div></div>
+  <div class="verdict mid" id="ad-v"></div>
+</div>
+<p>В этой главе адаптив — на уровне понимания. Подробно, с брейкпоинтами и перестройкой сложных блоков, он будет в главе 12. В задании мобильная версия — по желанию.</p>
+<div class="demo mq" data-q="adapt"></div>
+</section>
+
+<!-- 2.7 -->
+<section class="chapter topic" id="t7">
+<div class="chapter-num">2.7</div>
+<h2>Стиль сетки</h2>
+<div class="rule"><small>ПРАВИЛО</small>Если сетка используется больше одного раза, её сохраняют <a class="term" href="#g-stil" title="Сохранённая настройка в Figma (сетки, текста, цвета, эффекта), которую можно применить к разным объектам. Если поменять стиль, поменяется везде.">стилем</a>. Тогда все экраны проекта стоят на одной сетке, и её можно поменять в одном месте.</div>
+<p>Как это делается в Figma: выдели фрейм с настроенной сеткой → в разделе Layout guide на правой панели нажми значок стилей (Apply styles) → <b>Create style</b> → дай имя → снова <b>Create style</b>. На следующем фрейме тот же значок, и выбираешь стиль из списка.</p>
+<p><b>Как называть:</b> по смыслу и устройству, а не «Grid 1». Например: «Desktop / 12 col», «Mobile / 4 col», «Base / 8». Косая черта в названии делает папку: все сетки окажутся в одной группе.</p>
+<p class="note">С этой главы в каждом задании повторяющиеся решения оформляем стилями. Сейчас это только сетки, текстовые стили появятся в главе 4, цветовые — в главе 5.</p>
+</section>
+
+<!-- 2.8 -->
+<section class="chapter topic" id="t8">
+<div class="chapter-num">2.8</div>
+<h2>Решение, а не шаблон</h2>
+<p>У сеток есть свои решения по умолчанию, которые ставят почти все шаблоны и нейросети:</p>
+<ul>
+  <li><b>12 колонок, и на них три одинаковые карточки в ряд.</b> Три равные карточки «Быстро / Удобно / Надёжно» — один из самых узнаваемых признаков сайта, собранного по шаблону. Иногда это правда лучший вариант, но чаще контент неравноценный, и равные карточки это скрывают.</li>
+  <li><b>Первый экран «текст на 6 колонок слева, картинка на 6 справа».</b> Работает, но говорит «я не думала». Ты сама заметила это у себя в Bookworm.</li>
+  <li><b>Всё строго по сетке, ни одного выхода за неё.</b> Ровно, но мёртво.</li>
+</ul>
+<p><b>Как принять решение из задачи.</b> Спроси себя: что на этом экране главное? Если главное — подборка книг, может, картинка должна занять 8 колонок, а текст 4? Если главный — заголовок, может, он идёт на всю ширину, а картинки нет вовсе? Неравные доли (5 и 7, 4 и 8) обычно живее равных, потому что сразу показывают, что важнее.</p>
+<p><b>Выход за сетку</b> — нормальный приём, если он один и осмысленный: картинка, уходящая в край экрана, большая цифра, вылезающая за колонку. Правило простое: сначала научись ставить всё по сетке, потом выходи из неё намеренно и редко. Случайный промах мимо линии и намеренный выход за сетку выглядят по-разному: намеренный — заметно, смело и один раз.</p>
+<p class="note">Помни, что мои примеры тоже тянутся к среднему. Если тебе кажется, что какое-то моё решение в этой главе шаблонное, скажи, разберём.</p>
+</section>
+
+<!-- Практика -->
+<section class="chapter" id="prak">
+<div class="chapter-num">ПРАКТИКА</div>
+<h2>Задания главы</h2>
+<p>Всё ТЗ главы на одном экране, можно перенести на доску в Figma. Обязательная часть — примерно 2,5–3 часа на всю главу, по шагам на вечер. Подробные шаги — в раскрывающихся блоках. Галочки сохраняются в этом браузере.</p>
+<p class="note">Значения в этой главе даны не все. Сетки даны точно (это договорённость, не решение). Отступы в «Свяжи» и «Собери» подбираешь сама по ориентиру «связанное ближе, несвязанное дальше, каждый уровень в 2–3 раза больше» и только из шкалы 4 / 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128.</p>
+
+<div class="practice">
+<h4>1. Повтори <span class="badge">≈ 40 мин</span></h4>
+<label><input type="checkbox" data-k="p-1"> Сетка компьютера: фрейм 1440 × 900, 12 колонок, Stretch, поля 64, гаттер 32. Сохранила стилем «Desktop / 12 col».</label>
+<details><summary>Шаги</summary><ol>
+  <li>F → нарисуй фрейм, на правой панели W 1440, H 900. Назови «Desktop».</li>
+  <li>На правой панели найди раздел <b>Layout guide</b> и нажми «+» (Add layout guide). По умолчанию появится клетка.</li>
+  <li>Нажми на значок настроек сетки рядом с ней и смени вид на <b>Columns</b>.</li>
+  <li>Count 12, Type <b>Stretch</b>, Margin 64, Gutter 32. Ширина колонки должна получиться 80 — проверь калькулятором в 2.2.</li>
+  <li>Сохрани стилем: значок стилей в разделе Layout guide → Create style → имя «Desktop / 12 col» → Create style.</li>
+  <li>Нажми Shift+G пару раз: сетка прячется и появляется на всех фреймах.</li>
+</ol></details>
+<label><input type="checkbox" data-k="p-2"> Сетка телефона: фрейм 393 × 852 (как в пробе А), 4 колонки, Stretch, поля 16, гаттер 16. Стиль «Mobile / 4 col». Плюс на том же фрейме вторая сетка — клетка (Grid) с размером 8, стиль «Base / 8».</label>
+<details><summary>Шаги</summary><ol>
+  <li>F → фрейм 393 × 852, назови «Mobile».</li>
+  <li>Layout guide → «+» → Columns: Count 4, Stretch, Margin 16, Gutter 16. Колонка получится дробной, 78,25 — это нормально, Stretch считает сам.</li>
+  <li>Сохрани стилем «Mobile / 4 col».</li>
+  <li>Ещё раз «+» в Layout guide → оставь вид Grid, Size 8. Сохрани стилем «Base / 8». Это «жёсткая» сетка с шагом 8: удобно проверять, что отступы кратны 8.</li>
+  <li>Попробуй глазком рядом с каждой сеткой выключать их по отдельности.</li>
+</ol></details>
+<label><input type="checkbox" data-k="p-3"> Блоки по колонкам: на фрейме Desktop расставила серые прямоугольники — ряд 3 × 4 колонки, ряд 6 + 6, ряд 8 + 4, ряд 5 + 7. Все края на линиях колонок.</label>
+<details><summary>Шаги</summary><ol>
+  <li>R → нарисуй прямоугольник от левого края первой колонки до правого края четвёртой. Он примагнитится к линиям. Высота 120, заливка серая.</li>
+  <li>Ctrl+D дважды и поставь копии на колонки 5–8 и 9–12. Между ними автоматически получится гаттер.</li>
+  <li>Ниже, с отступом 32: две половины по 6 колонок. Ещё ниже: 8 + 4. Ещё ниже: 5 + 7.</li>
+  <li>Проверь: выдели прямоугольник и посмотри X и W на правой панели. X первого должен быть 64, а ширина блока на 4 колонки — 4 × 80 + 3 × 32 = 416.</li>
+</ol></details>
+
+<h4>2. Поиграй <span class="badge">не оценивается · ≈ 20 мин</span></h4>
+<label><input type="checkbox" data-k="p-4"> Набор серых блоков на сетке Desktop: полоса-заголовок, большая «картинка», три маленьких блока, «кнопка». Разложи этот набор 5 разными способами, меняя только, сколько колонок занимает каждый блок и где он стоит. Не больше 4 минут на вариант.</label>
+<p class="note">Цель — почувствовать, сколько разных композиций даёт одна сетка. Хоть один вариант пусть будет без равных долей и хоть один — с намеренным выходом за сетку.</p>
+
+<h4>3. Свяжи <span class="badge">≈ 40 мин</span></h4>
+<label><input type="checkbox" data-k="p-5"> Экран «Время» из пробы А: копия фрейма, на неё стили «Mobile / 4 col» и «Base / 8». Края содержимого — по полям 16. Все отступы и Padding — из шкалы, через вложенный Auto Layout.</label>
+<details><summary>Шаги и ориентиры</summary><ol>
+  <li>Сделай копию экрана «Время» (Ctrl+D), оригинал не трогай. Назови «Время · сетка».</li>
+  <li>Примени стили сетки: раздел Layout guide → значок стилей → «Mobile / 4 col», потом так же «Base / 8».</li>
+  <li>Сдвинь содержимое так, чтобы левые и правые края стояли на полях 16.</li>
+  <li>Определи уровни: что внутри строки, что внутри группы (ряд дней, сетка времени), что между группами. Ориентир: каждый следующий уровень в 2–3 раза больше предыдущего.</li>
+  <li>Собери уровни вложенным Auto Layout. Отступы — только из шкалы 4 / 8 / 16 / 24 / 32 / 48.</li>
+  <li>Добавь строкам Padding из шкалы, которого не хватало в пробе.</li>
+  <li><b>Проверка:</b> пройди по всем элементам и посмотри Gap и Padding на правой панели. Каждое число должно быть из шкалы. С включённой клеткой 8 края блоков должны совпадать с её линиями.</li>
+</ol></details>
+
+<h4>4. Собери <span class="badge">≈ 1 час</span></h4>
+<label><input type="checkbox" data-k="p-6"> Черновики <span class="badge">не оцениваются</span>: первый экран Bookworm на сетке Desktop в двух раскладках серыми блоками. Одна — твоя нынешняя (текст слева, картинка справа), вторая — любая другая, которая вытекает из того, что на экране главное.</label>
+<label><input type="checkbox" data-k="p-7"> Доводка одного варианта: настоящий текст и картинка, всё на колонках, отступы из шкалы по уровням, вложенный Auto Layout, стиль сетки применён.</label>
+<details><summary>Шаги и ориентиры</summary><ol>
+  <li>Скопируй свой первый экран Bookworm на новую страницу Figma, оригинал не трогай. Если фрейм не 1440, поменяй ширину на 1440.</li>
+  <li>Примени стиль «Desktop / 12 col».</li>
+  <li>Черновики: из серых блоков собери две раскладки. Подумай, что на экране главное — подборки книг или обещание «подборки под ваш вкус». От ответа зависит, кто получает больше колонок.</li>
+  <li>Выбери одну и объясни себе одной фразой почему.</li>
+  <li>Доводка: левые края текстового блока и края картинки — на линиях колонок. Блок текста — целое число колонок.</li>
+  <li>Отступы: уровни «заголовок + пояснение», «текст и кнопка», «меню и первый экран». Числа из шкалы, каждый уровень заметно больше предыдущего.</li>
+  <li>Если что-то выходит за сетку — это одно место, и ты можешь объяснить зачем.</li>
+</ol></details>
+
+<div class="hands">
+<span class="label">Руки помнят · инструменты из прошлых глав</span>
+<label><input type="checkbox" data-k="p-8"> В доведённый экран Bookworm добавь один свой маленький графический элемент из примитивов и булевых операций: например, значок-книжку для логотипа, закладку на кнопке или иконку в меню. Не больше 3–4 фигур.</label>
+<p style="font-size:15px;margin:8px 0 0"><b>Шпаргалка:</b> R / O / L — прямоугольник, эллипс, линия. Выдели две фигуры → булева операция: Union (сложить), Subtract (вычесть верхнюю из нижней), Intersect (оставить пересечение), Exclude (убрать пересечение). Ctrl+E — Flatten в один вектор. Ctrl+Shift+O — превратить обводку в фигуру. K — масштабировать вместе с обводкой. Где нажимать булевы — подробно в <a href="probnyj-marshrut.html">пробном маршруте</a>, этап 2, справка «Инструменты формы в Figma» сразу после правила «5. Единый язык форм».</p>
+</div>
+
+<div class="crit"><b>Критерии «Свяжи» и «Собери»</b>
+<ul>
+  <li>Края всех элементов стоят на линиях сетки: на колонках или на полях. Ни одного «почти».</li>
+  <li>Все Gap и Padding — числа из шкалы.</li>
+  <li>Видны уровни отступов: внутри групп заметно плотнее, чем между ними (ориентир — в 2–3 раза).</li>
+  <li>Разные отступы сделаны вложенным Auto Layout, а не ручным сдвигом.</li>
+  <li>Сетка применена стилем, а не настроена вручную на каждом фрейме.</li>
+  <li>Для «Собери»: ты можешь одной фразой объяснить, почему выбрала такую раскладку.</li>
+  <li>Для «Руки помнят»: элемент собран из примитивов и булевых операций, а не нарисован пером целиком.</li>
+</ul>
+<div class="no">Не оцениваю, потому что ещё не проходили: выбор шрифтов и размеров текста (глава 4), цвет и контраст кнопки (главы 3 и 5), иерархию на экране (глава 3). Если замечу что-то по этим темам — напишу «на будущее, не ошибка».</div>
+</div>
+
+<h4>5. По желанию</h4>
+<label><input type="checkbox" data-k="p-9"> Мобильная версия того же первого экрана Bookworm на стиле «Mobile / 4 col». Что переезжает под что? Что можно убрать?</label>
+<label><input type="checkbox" data-k="p-10"> Сетка постера: фрейм 1080 × 1350, Columns 4 (Stretch, поля 64, гаттер 24) + Rows 6 (Stretch, поля 64, гаттер 24). Переложи на неё свою афишу «Струны и снег»: все края на линиях модулей. Сравни с оригиналом.</label>
+<label><input type="checkbox" data-k="p-11"> Упрощённая версия кота «Перерыв» для 32 × 32: толще линия, меньше деталей.</label>
+</div>
+</section>
+
+<!-- Словарик -->
+<section class="chapter" id="gloss">
+<div class="chapter-num">СПРАВКА</div>
+<h2>Словарик</h2>
+<p class="note">Термины этой главы. Слова из глав 0–1 (Auto Layout, макет, эскиз и другие) — в словарике той страницы.</p>
+<dl class="gloss">
+  <dt id="g-adaptiv">Адаптив</dt><dd>Подход, при котором макет перестраивается под ширину экрана: компьютер, планшет, телефон. Меняются сетка, число колонок у элементов, иногда порядок блоков.</dd>
+  <dt id="g-akcent">Акцент</dt><dd>Элемент, который намеренно выбивается из ритма размером, цветом или положением, чтобы привлечь внимание. Работает, только если акцентов мало.</dd>
+  <dt id="g-brejkpoint">Брейкпоинт</dt><dd>Ширина экрана, на которой макет переключается на другую сетку и раскладку. От английского breakpoint — «точка перелома».</dd>
+  <dt id="g-gap">Gap</dt><dd>Отступ между соседними элементами внутри Auto Layout. Он один для всех элементов этого Auto Layout, поэтому разные отступы делают вложенностью.</dd>
+  <dt id="g-gutter">Гаттер</dt><dd>Промежуток между соседними колонками сетки. По-английски gutter — «желоб». В Figma поле Gutter.</dd>
+  <dt id="g-kolonka">Колонка</dt><dd>Вертикальная полоса сетки, на которую ставят элементы. Элемент занимает одну или несколько колонок вместе с гаттерами между ними.</dd>
+  <dt id="g-layout-guide">Layout guide</dt><dd>Настройка фрейма в Figma, которая рисует поверх него колонки (Columns), строки (Rows) или клетку (Grid). Раньше называлась Layout grid. Только подсказка для глаз: элементы к ней примагничиваются, но сама она их не двигает. Показать или спрятать все — Shift+G.</dd>
+  <dt id="g-modul">Модульная сетка</dt><dd>Сетка из колонок и строк. Ячейка на их пересечении — модуль, элементы занимают целое число модулей по ширине и высоте. Удобна для постеров, обложек, галерей.</dd>
+  <dt id="g-padding">Padding</dt><dd>Внутренний отступ: от края контейнера (кнопки, карточки, фрейма с Auto Layout) до его содержимого.</dd>
+  <dt id="g-polya">Поля</dt><dd>Расстояние от края фрейма до первой и последней колонки. В Figma поле Margin.</dd>
+  <dt id="g-ritm">Ритм</dt><dd>Повторение элементов, расстояний или блоков с понятной закономерностью. Делает страницу предсказуемой и лёгкой для сканирования.</dd>
+  <dt id="g-setka">Сетка</dt><dd>Набор невидимых направляющих — колонок, строк, полей, — по которым расставляют элементы макета, чтобы они стояли на общих линиях.</dd>
+  <dt id="g-stil">Стиль</dt><dd>Сохранённая настройка в Figma (сетки, текста, цвета, эффекта), которую применяют к разным объектам. Если поменять стиль, всё, где он применён, поменяется вместе с ним.</dd>
+  <dt id="g-shag8">Шаг 8</dt><dd>Договорённость брать размеры и отступы кратными 8: 8, 16, 24, 32… Для мелких расстояний допускают 4. По-английски 8-point grid.</dd>
+  <dt id="g-shkala">Шкала отступов</dt><dd>Заранее выбранный набор отступов, из которого берут все расстояния в макете. Например: 4, 8, 16, 24, 32, 48, 64, 96, 128.</dd>
+  <dt id="g-stretch">Stretch, Center, Left, Right</dt><dd>Типы колонок в Layout guide. Stretch — колонки растягиваются с фреймом. Center — колонки фиксированной ширины стоят по центру. Left и Right — фиксированные, прижаты к краю с отступом Offset.</dd>
+</dl>
+</section>
+
+<footer>Теория написана мной своими словами на основе общепринятой базы по сеткам и системам отступов. Настройки Layout guide (виды, типы колонок, Shift+G, стили сетки, шаг 8) сверила со справкой Figma 9 декабря 2026. Цифры шкалы и уровней отступов — ориентир, а не стандарт: в разных компаниях свои шкалы.</footer>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* практика */
+function updProg(){const b=$$('.practice input, .hands input');$('#prog').textContent=`Практика: ${b.filter(x=>x.checked).length} из ${b.length}`}
+$$('.practice input').forEach(b=>{b.checked=store.get('g2-'+b.dataset.k)==='1';b.addEventListener('change',()=>{store.set('g2-'+b.dataset.k,b.checked?'1':'0');updProg()})});
+updProg();
+
+/* сегменты */
+function seg(id,fn){const s=$(id);s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.m)});fn(s.querySelector('[aria-pressed="true"]').dataset.m)}
+
+/* 2.1 сетка над макетом */
+(function(){
+  const site=$('#site'), ov=$('#ov');
+  ov.innerHTML='<span></span>'.repeat(12);
+  // [col start, span, height, cls, offsetPx when not snapped]
+  const E=[[1,2,14,'dark',0],[8,5,10,'',-9],[1,7,34,'dark',6],[1,5,12,'',13],[1,5,12,'',-4],[1,2,26,'acc',10],[8,5,90,'',-7],[1,4,70,'',3],[5,4,70,'',-6],[9,4,70,'',8]];
+  const rows=[1,1,2,3,4,5,2,6,6,6];
+  E.forEach((e,i)=>{const d=document.createElement('div');d.className='el '+e[3];d.style.gridColumn=`${e[0]} / span ${e[1]}`;d.style.height=e[2]+'px';d.style.gridRow=rows[i]+(i===6?' / span 4':'');d.dataset.o=e[4];if(i===6)d.style.height='auto';site.appendChild(d)});
+  function upd(){
+    const snap=$('#snap').checked, show=$('#show-cols').checked;
+    ov.classList.toggle('on',show);
+    $$('#site .el').forEach(d=>d.style.transform=snap?'none':`translateX(${d.dataset.o}px)`);
+    const v=$('#site-v');
+    if(!snap&&!show){v.className='verdict mid';v.textContent='На первый взгляд всё нормально, правда? А теперь включи колонки.'}
+    else if(!snap){v.className='verdict bad';v.textContent='Видно: заголовок, текст, кнопка и карточки стоят на 3–13 пикселей мимо колонок, и каждый по-своему. Левого края, по которому глаз провёл бы линию, нет.'}
+    else{v.className='verdict good';v.textContent=(show?'':'Колонки скрыты, но линии читаются и без них. ')+'Левые края заголовка, текста, кнопки и первой карточки стоят на одной вертикали. Макет стал спокойнее, хотя ни одного элемента не добавили и не убрали.'}
+  }
+  $('#snap').onchange=$('#show-cols').onchange=upd; upd();
+})();
+
+/* 2.2 калькулятор */
+(function(){
+  const f=$('#cf');
+  function upd(){
+    const W=+$('#cw').value,n=+$('#cn').value,m=+$('#cm').value,g=+$('#cg').value;
+    $('#cw-v').textContent=W;$('#cn-v').textContent=n;$('#cm-v').textContent=m;$('#cg-v').textContent=g;
+    const col=(W-2*m-g*(n-1))/n, k=f.clientWidth/W;
+    f.innerHTML='';
+    const v=$('#c-v');
+    if(col<=0){$('#c-out').textContent='Колонкам не осталось места';v.className='verdict bad';v.textContent='Поля и гаттеры съели всю ширину. Уменьши их или число колонок.';return}
+    for(let i=0;i<n;i++){const d=document.createElement('div');d.className='c';d.style.left=(m+i*(col+g))*k+'px';d.style.width=col*k+'px';f.appendChild(d)}
+    const r=Math.round(col*100)/100;
+    $('#c-out').textContent=`Колонка: ${r} px`;
+    const notes=[];
+    if(m<g)notes.push('Поля меньше гаттера: у края будет теснее, чем между колонками.');
+    if(col<g*1.2)notes.push('Колонки почти такие же узкие, как промежутки: сетка слишком мелкая для этой ширины.');
+    if(!Number.isInteger(col))notes.push('Колонка дробная. Со Stretch это не ошибка, Figma посчитает сама, но целые числа удобнее проверять.');
+    if(W===1440&&n===12&&m===64&&g===32)notes.unshift('Это сетка из задания: колонка 80, все числа кратны 8.');
+    v.className=notes.length&&!(W===1440&&n===12&&m===64&&g===32)?'verdict mid':'verdict good';
+    v.textContent=notes.length?notes.join(' '):'Сетка рабочая: колонки заметно шире промежутков, поля не меньше гаттера.';
+  }
+  ['#cw','#cn','#cm','#cg'].forEach(s=>$(s).oninput=upd); window.addEventListener('resize',upd); upd();
+})();
+
+/* 2.3 отступы */
+(function(){
+  const M={eye:[13,7,22,9],same:[16,16,16,16],scale:[16,4,8,24]};
+  const T={
+    eye:['bad','Числа случайные: 13, 7, 22, 9. Самый большой отступ стоит внутри информации о книге (между автором и описанием), а кнопка почти прилипла к описанию. Близость работает «наоборот»: описание и кнопка читаются как одна группа, а название с автором — как другая.'],
+    same:['mid','Везде 16 — аккуратно, но групп нет. Название, автор, описание и кнопка стоят как равные, и непонятно, что с чем связано.'],
+    scale:['good','Шкала: автор вплотную к названию (4), описание чуть дальше (8), кнопка отделена (24), обложка — 16. Каждое число из шкалы, и по отступам сразу видна структура.']
+  };
+  seg('#sp-seg',m=>{
+    $$('#bcard .gap').forEach((g,i)=>{const px=M[m][i];g.style.height=px+'px';g.innerHTML=`<span class="gapnum" style="top:${px/2-7}px">← ${px}</span>`});
+    const v=$('#sp-v');v.className='verdict '+T[m][0];v.textContent=T[m][1];
+  });
+})();
+
+/* 2.4 модули */
+(function(){
+  const g=$('#mod-grid'); let s='';
+  const cw=(240-3*16)/4, rh=(360-5*16)/6;
+  for(let c=0;c<4;c++)for(let r=0;r<6;r++)s+=`<rect x="${20+c*(cw+16)}" y="${20+r*(rh+16)}" width="${cw}" height="${rh}" fill="var(--col)"/>`;
+  g.innerHTML=s;
+  $('#mod-show').onchange=e=>g.style.display=e.target.checked?'':'none';
+})();
+
+/* 2.5 ритм */
+(function(){
+  const r=$('#rh'); r.innerHTML='<div></div>'.repeat(9);
+  const M={
+    mono:{h:[70,70,70,70,70,70,70,70,70],c:[],t:['mid','Ритм есть, акцента нет. Читается спокойно, но взгляд скользит, не останавливаясь. Для списка настроек нормально, для витрины скучно.']},
+    alt:{h:[50,90,50,90,50,90,50,90,50],c:[],t:['good','Чередование: закономерность сложнее, но легко угадывается. Так чередуют секции сайта или светлые и тёмные блоки.']},
+    acc:{h:[60,60,60,60,100,60,60,60,60],c:[4],t:['good','Ритм + один акцент. Глаз сразу понимает правило и сразу видит, что из него выбивается. Это и есть главное на странице.']},
+    chaos:{h:[40,95,62,30,80,55,100,35,70],c:[1,6,3],t:['bad','Закономерности нет, и три «акцента» спорят. Глаз пытается найти правило, не находит и устаёт.']}
+  };
+  seg('#rh-seg',m=>{
+    [...r.children].forEach((d,i)=>{d.style.height=M[m].h[i]+'%';d.style.background=M[m].c.includes(i)?'var(--accent)':'var(--muted)';d.style.marginLeft=(m==='chaos'&&i%3===1)?'14px':'0'});
+    const v=$('#rh-v');v.className='verdict '+M[m].t[0];v.textContent=M[m].t[1];
+  });
+})();
+
+/* 2.6 адаптив */
+(function(){
+  const a=$('#ad');
+  const W={12:640,8:430,4:220};
+  const T={12:'12 колонок: карточка на 4 колонки — по три в ряд.',8:'8 колонок: та же карточка на 4 колонки — уже по две в ряд.',4:'4 колонки: карточка занимает всю ширину, они идут столбиком.'};
+  seg('#ad-seg',m=>{
+    const n=+m;
+    a.style.width='min(100%, '+W[n]+'px)';
+    a.style.gridTemplateColumns=`repeat(${n},1fr)`;
+    a.innerHTML=`<div class="ov" style="grid-template-columns:repeat(${n},1fr)">${'<span></span>'.repeat(n)}</div>`+Array.from({length:6},(_,i)=>`<div class="card" style="grid-column:span 4">карточка ${i+1}</div>`).join('');
+    $('#ad-v').textContent=T[n];
+  });
+})();
+
+/* тесты */
+const MQ={
+ why:[
+  ['Зачем в первую очередь нужна сетка?',['Чтобы элементы стояли на общих линиях и макет читался цельным','Чтобы макет стал красивым сам по себе','Потому что без неё Figma не даст выровнять'],0,'Сетка даёт общие линии, по которым глаз видит порядок. Красоту и главное на экране она не решает, это остаётся за тобой. Выравнивать в Figma можно и без сетки.'],
+  ['Края заголовка и кнопки стоят в 5 пикселях друг от друга по горизонтали. Что увидит человек?',['Скорее «немного криво», даже если не поймёт почему','Ничего: 5 пикселей не видно','Что кнопка важнее заголовка'],0,'Глаз ищет общую линию (непрерывность из главы 1). Маленький промах ломает её и читается как небрежность.']
+ ],
+ cols:[
+  ['Фрейм 1440, 12 колонок, поля 64, гаттер 32. Какая ширина колонки?',['80','88','96'],0,'(1440 − 2 × 64 − 11 × 32) ÷ 12 = (1440 − 128 − 352) ÷ 12 = 960 ÷ 12 = 80.'],
+  ['Что такое гаттер?',['Промежуток между соседними колонками','Расстояние от края фрейма до первой колонки','Ширина одной колонки'],0,'Гаттер — промежуток между колонками. Расстояние до края — это поля (Margin).'],
+  ['Сайт растягивают с 1280 до 1920. Какой тип колонок оставит контент той же ширины по центру, а лишнее место уйдёт в поля?',['Center','Stretch','Left'],0,'Center: колонки фиксированной ширины стоят по центру, растут только поля. Stretch растянул бы колонки.']
+ ],
+ spacing:[
+  ['Какой набор отступов подходит под шкалу с шагом 8?',['8, 16, 24, 40','10, 15, 20, 30','6, 13, 22, 31'],0,'Все числа кратны 8. 10 и 15 тоже ровные, но это другая шкала, а 13 и 22 — случайные.'],
+  ['В карточке Gap между заголовком и пояснением 24, а между пояснением и кнопкой 16. Что не так?',['Внутри группы отступ больше, чем между группами','Числа не из шкалы','Всё правильно'],0,'Оба числа из шкалы, но нарушена близость: заголовок с пояснением — одна группа, их нужно поставить ближе, чем кнопку.'],
+  ['Почему разные отступы внутри блока делают вложенным Auto Layout?',['Потому что Gap один на все элементы Auto Layout','Потому что так красивее','Потому что иначе сетка не включится'],0,'Gap в одном Auto Layout одинаковый для всех детей. Чтобы пара стояла плотнее, её кладут в отдельный Auto Layout со своим Gap.']
+ ],
+ mod:[
+  ['Чем модульная сетка отличается от колоночной?',['К колонкам добавлены строки, и элементы занимают целое число ячеек по ширине и высоте','У неё больше колонок','Её нельзя сделать в Figma'],0,'Модульная = колонки + строки. В Figma это два Layout guide на одном фрейме: Columns и Rows.']
+ ],
+ rhythm:[
+  ['На странице девять одинаковых карточек через равные промежутки. Что можно сказать?',['Ритм есть, но без акцента взгляду не за что зацепиться','Это хаос','Ритма нет'],0,'Повтор — это ритм. Но если ничего не выбивается, главное не видно. Для каталога это может быть нормально, для витрины — скучно.'],
+  ['Когда акцент работает?',['Когда он один или их очень мало','Когда выделено всё важное','Когда акценты на каждом экране разные'],0,'Акцент — сбой ритма. Если сбоев много, ритма нет, и акценты гасят друг друга.']
+ ],
+ adapt:[
+  ['На компьютере (12 колонок) карточка занимает 4 колонки. Сколько займёт та же карточка на телефоне с 4 колонками?',['Все 4 — во всю ширину','1 колонку','4 из 12, как раньше'],0,'4 колонки из 4 — это вся ширина. Поэтому на телефоне карточки идут столбиком.']
+ ]
+};
+$$('.mq').forEach(box=>{
+  const Q=MQ[box.dataset.q]; if(!Q)return;
+  box.innerHTML='<div class="demo-title">Проверь себя</div><p class="demo-sub">Ответ с объяснением появится сразу.</p>'+Q.map((q,i)=>`<div class="quiz-item"><div>${i+1}. ${q[0]}</div><div class="opts">${q[1].map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div><div class="explain"></div></div>`).join('');
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,j=+b.dataset.j,row=b.parentElement; if(row.dataset.done)return; row.dataset.done=1;
+    row.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(+x.dataset.j===Q[i][2])x.classList.add('right')});
+    if(j!==Q[i][2])b.classList.add('wrong');
+    row.nextElementSibling.textContent=Q[i][3];
+  });
+});
+</script>
+</body>
+</html>
