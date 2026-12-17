@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мой курс дизайна</title>
+<title>Design Academy — курс дизайна</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -181,25 +181,212 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
   nav.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
 }
 @media (max-width:560px){.pair,.oc{grid-template-columns:1fr}.controls input[type=range]{width:130px}}
+
+/* Оглавление v2. Существующая палитра и гарнитуры сохранены. */
+.academy{max-width:960px;margin:0 auto;padding:44px 22px 80px}
+.academy header{margin-bottom:28px}
+.academy h2{font-size:23px;margin:32px 0 14px}
+.course-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:12px 0}
+.course-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.course-card h3{font-size:20px;margin:0;line-height:1.35}
+.course-card h3 a{color:var(--ink);text-decoration:none}
+.course-card h3 a:hover{text-decoration:underline}
+.course-card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.course-card .checks{font-family:var(--f-mono);font-size:13px;margin:10px 0 0}
+.academy select{min-width:164px;max-width:100%;padding:8px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:14px var(--f-body)}
+.academy a:focus-visible,.academy select:focus-visible,.academy summary:focus-visible,.academy button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.topics{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.topics summary,.plan summary{cursor:pointer;font-weight:600;font-size:15px}
+.topics ul{list-style:none;padding:0;margin:8px 0 0}
+.topics li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0;margin:0}
+.topics li a{font-size:15px}
+.plan{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:16px 20px;margin:12px 0}
+.plan ol{padding-left:24px}
+.plan p,.academy .help{font-size:14px;color:var(--muted)}
+.plan li{margin:8px 0}
+.backup{border-top:1px solid var(--line);margin-top:38px;padding-top:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.backup-panel{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.backup-panel[hidden]{display:none}
+.backup-panel label{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+#backup-message{min-height:1.5em;font-size:14px;overflow-wrap:anywhere}
+.backup-panel .btn{margin-top:12px}
+@media(max-width:580px){.academy{padding:24px 14px 56px}.course-card{padding:14px}.course-top{grid-template-columns:1fr;gap:12px}.topics li{display:grid;grid-template-columns:1fr;gap:5px;padding:10px 0}.topics select{width:100%}.academy select{min-width:0}.academy h2{font-size:20px}}
 </style>
 </head>
 <body>
-<main style="max-width:640px;margin:0 auto;padding:48px 20px">
-  <div class="kicker">Дизайн с нуля</div>
-  <h1>Мой курс дизайна</h1>
-  <p class="lead">Учебные страницы. Прогресс и дневник сохраняются в браузере на этом устройстве.</p>
-  <a class="box" href="probnyj-marshrut.html" style="display:block;text-decoration:none;color:var(--ink)">
-    <b style="font-size:20px">Пробный маршрут в дизайн</b>
-    <p style="color:var(--muted);margin:6px 0 0">Знакомство, композиция, три пробы направлений и дневник. Около 15–20 часов.</p>
-  </a>
-  <a class="box" href="vvedenie-i-kompoziciya.html" style="display:block;text-decoration:none;color:var(--ink)">
-    <b style="font-size:20px">Введение и композиция</b>
-    <p style="color:var(--muted);margin:6px 0 0">Полная версия глав 0 и 1: профессии, процесс, насмотренность, композиция и форма.</p>
-  </a>
-  <a class="box" href="glava-2-setki-i-ritm.html" style="display:block;text-decoration:none;color:var(--ink)">
-    <b style="font-size:20px">Глава 2. Сетки и ритм</b>
-    <p style="color:var(--muted);margin:6px 0 0">Колонки и Layout guide в Figma, шаг 8 и система отступов, модульная сетка, ритм, адаптив. Задания на Bookworm.</p>
-  </a>
+<main class="academy">
+<header><h1>Design Academy</h1><p class="lead">Курс дизайна: от визуальных основ до собственной специализации и портфолио.</p></header>
+<section aria-labelledby="available"><h2 id="available">Доступные материалы</h2>
+<p class="help">Теорию отмечай отдельно от выполненной практики. Статусы и галочки остаются в этом браузере; отметка не заменяет проверку навыка.</p>
+<article class="course-card" aria-labelledby="title-trial">
+<div class="course-top"><div><h3 id="title-trial"><a href="probnyj-marshrut.html">Пробный маршрут</a></h3><p>Знакомство, композиция, три короткие пробы и дневник.</p><p class="checks" data-checks="trial">Практика: — из 25</p></div><select data-status="trial" aria-label="Статус: Пробный маршрут"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></div>
+<details class="topics"><summary>Темы и отметки</summary><ul><li><a href="probnyj-marshrut.html#t-what">Что такое дизайн</a><select data-status="trial-t-what" aria-label="Статус: Что такое дизайн"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-dirs">Направления</a><select data-status="trial-t-dirs" aria-label="Статус: Направления"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-process">Процесс</a><select data-status="trial-t-process" aria-label="Статус: Процесс"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-comp">Композиция</a><select data-status="trial-t-comp" aria-label="Статус: Композиция"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-etudes">Этюды</a><select data-status="trial-t-etudes" aria-label="Статус: Этюды"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-poster">Афиша</a><select data-status="trial-t-poster" aria-label="Статус: Афиша"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-ui">Интерфейс</a><select data-status="trial-t-ui" aria-label="Статус: Интерфейс"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-gr">Графика</a><select data-status="trial-t-gr" aria-label="Статус: Графика"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-web">Веб</a><select data-status="trial-t-web" aria-label="Статус: Веб"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="probnyj-marshrut.html#t-diary">Дневник и итог</a><select data-status="trial-t-diary" aria-label="Статус: Дневник и итог"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li></ul></details>
+</article>
+<article class="course-card" aria-labelledby="title-c0">
+<div class="course-top"><div><h3 id="title-c0"><a href="vvedenie-i-kompoziciya.html#c0">0. Введение</a></h3><p>Профессии, процесс, насмотренность.</p><p class="checks" data-checks="c0">Практика: — из 8</p></div><select data-status="c0" aria-label="Статус: 0. Введение"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></div>
+<details class="topics"><summary>Темы и отметки</summary><ul><li><a href="vvedenie-i-kompoziciya.html#c0-design">0.1. Что такое дизайн</a><select data-status="c0-c0-design" aria-label="Статус: 0.1. Что такое дизайн"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c0-jobs">0.2. Профессии</a><select data-status="c0-c0-jobs" aria-label="Статус: 0.2. Профессии"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c0-process">0.3. Процесс</a><select data-status="c0-c0-process" aria-label="Статус: 0.3. Процесс"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c0-eye">0.4. Насмотренность</a><select data-status="c0-c0-eye" aria-label="Статус: 0.4. Насмотренность"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li></ul></details>
+</article>
+<article class="course-card" aria-labelledby="title-c1">
+<div class="course-top"><div><h3 id="title-c1"><a href="vvedenie-i-kompoziciya.html#c1">1. Композиция и форма</a></h3><p>Группировка, баланс, пространство и форма в Figma.</p><p class="checks" data-checks="c1">Практика: — из 17</p></div><select data-status="c1" aria-label="Статус: 1. Композиция и форма"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></div>
+<details class="topics"><summary>Темы и отметки</summary><ul><li><a href="vvedenie-i-kompoziciya.html#c1-gestalt">1.1. Как глаз группирует</a><select data-status="c1-c1-gestalt" aria-label="Статус: 1.1. Как глаз группирует"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c1-balance">1.2. Баланс</a><select data-status="c1-c1-balance" aria-label="Статус: 1.2. Баланс"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c1-space">1.3. Пустое пространство</a><select data-status="c1-c1-space" aria-label="Статус: 1.3. Пустое пространство"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c1-form">1.4. Форма, инструменты, лампа</a><select data-status="c1-c1-form" aria-label="Статус: 1.4. Форма, инструменты, лампа"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c1-quiz">Разбор: что здесь не так?</a><select data-status="c1-c1-quiz" aria-label="Статус: Разбор: что здесь не так?"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="vvedenie-i-kompoziciya.html#c1-etudes">Этюды и афиша</a><select data-status="c1-c1-etudes" aria-label="Статус: Этюды и афиша"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li></ul></details>
+</article>
+<article class="course-card" aria-labelledby="title-c2">
+<div class="course-top"><div><h3 id="title-c2"><a href="glava-2-setki-i-ritm.html">2. Сетки и ритм</a></h3><p>Сетки, отступы, ритм и адаптивная композиция.</p><p class="checks" data-checks="c2">Практика: — из 11</p></div><select data-status="c2" aria-label="Статус: 2. Сетки и ритм"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></div>
+<details class="topics"><summary>Темы и отметки</summary><ul><li><a href="glava-2-setki-i-ritm.html#t1">2.1. Зачем сетка</a><select data-status="c2-t1" aria-label="Статус: 2.1. Зачем сетка"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#t2">2.2. Колонки в Figma</a><select data-status="c2-t2" aria-label="Статус: 2.2. Колонки в Figma"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#t3">2.3. Система отступов</a><select data-status="c2-t3" aria-label="Статус: 2.3. Система отступов"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#t4">2.4. Модульная сетка</a><select data-status="c2-t4" aria-label="Статус: 2.4. Модульная сетка"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#t5">2.5. Ритм</a><select data-status="c2-t5" aria-label="Статус: 2.5. Ритм"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#t6">2.6. Адаптив</a><select data-status="c2-t6" aria-label="Статус: 2.6. Адаптив"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#t7">2.7. Стиль сетки</a><select data-status="c2-t7" aria-label="Статус: 2.7. Стиль сетки"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#t8">2.8. Решение, а не шаблон</a><select data-status="c2-t8" aria-label="Статус: 2.8. Решение, а не шаблон"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li><li><a href="glava-2-setki-i-ritm.html#prak">Задания главы</a><select data-status="c2-prak" aria-label="Статус: Задания главы"><option value="">Не отмечено</option><option value="done">✅ Пройдено</option><option value="new">🆕 Новое</option><option value="review">🔄 На закрепление</option><option value="todo">⬜ Не пройдено</option></select></li></ul></details>
+</article>
+</section>
+<section aria-labelledby="roadmap"><h2 id="roadmap">План дальше</h2>
+<details class="plan" open><summary>Часть 1. База визуального дизайна</summary><p>Главы 0–2 доступны выше. Следующие главы пока не опубликованы:</p>
+<ol start="3"><li>Визуальная иерархия и контраст</li><li>Типографика · затем мини-проба афиши и экрана</li><li>Цвет</li><li>Изображения и иконки</li><li>Организация работы в Figma</li></ol></details>
+<details class="plan"><summary>Часть 2. Визуальные концепции и творческое мышление</summary><p>Визуальный язык, поиск и развитие идей, референсы, мудборды, эскизы и выбор концепции.</p></details>
+<details class="plan"><summary>Часть 3. Общие профессиональные навыки</summary><p>Постановка задачи, исследования, работа с заказчиком, обратная связь и организация процесса.</p></details>
+<details class="plan"><summary>Часть 4. Пробы направлений и выбор</summary><p>UX/UI, веб и графический дизайн. Три сопоставимые задачи, после которых выбирается основная ветка.</p></details>
+<details class="plan"><summary>Часть 5. Специализация</summary><p>Углублённая практика по выбранной ветке: UX/UI, веб-дизайн или графический дизайн.</p></details>
+<details class="plan"><summary>Часть 6. Портфолио и работа</summary><p>Кейсы, презентация решений, командная работа, резюме, отклики, тестовые задания и собеседования.</p></details>
+</section>
+<section class="backup" aria-labelledby="backup-title"><h2 id="backup-title">Резервная копия прогресса</h2>
+<p class="help">Сохрани JSON перед сменой браузера или устройства. В файл попадут только отметки курса и записи пробного дневника. Не отправляй его в публичный репозиторий.</p>
+<div class="actions"><button type="button" class="btn" id="export-progress">Экспорт JSON</button><button type="button" class="btn ghost" id="choose-file">Импорт JSON</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div>
+<div class="backup-panel" id="import-panel" hidden><p id="import-info"></p><label><input type="checkbox" id="overwrite"> Заменить отличающиеся существующие записи (по умолчанию они сохраняются).</label><button type="button" class="btn" id="confirm-import">Подтвердить импорт</button> <button type="button" class="btn ghost" id="cancel-import">Отмена</button></div>
+<p id="backup-message" role="status" aria-live="polite"></p>
+<noscript><p>Для отметок и резервного копирования требуется JavaScript.</p></noscript>
+</section>
 </main>
+<script>
+(() => {
+"use strict";
+const KEYS = {"check":["dzt-1a","dzt-1b","dzt-1c","dzt-1d","dzt-2p1","dzt-2p2","dzt-2p3","dzt-2p4","dzt-2p5","dzt-2p6","dzt-2p7","dzt-2p8","dzt-2a","dzt-2s2","dzt-2s3","dzt-2e","dzt-aA1","dzt-aA2","dzt-aA6","dzt-aB1","dzt-aB2","dzt-aB6","dzt-aC1","dzt-aC2","dzt-aC5","dz-0-1-2","dz-0-1-3","dz-0-2-3","dz-0-3-1","dz-0-3-2","dz-0-3-3","dz-0-4-2","dz-0-4-1","dz-1-1-1","dz-1-1-2","dz-1-1-3","dz-1-2-1","dz-1-2-2","dz-1-2-3","dz-1-3-1","dz-1-3-2","dz-1-3-3","dz-1-g-1","dz-1-g-2","dz-1-g-3","dz-1-g-4","dz-1-g-5","dz-1-4-1","dz-1-4-2","dz-1-4-3","g2-p-1","g2-p-2","g2-p-3","g2-p-4","g2-p-5","g2-p-6","g2-p-7","g2-p-8","g2-p-9","g2-p-10","g2-p-11"],"range":["dzt-d-s1-0","dzt-d-s1-1","dzt-d-s2-0","dzt-d-s2-1","dzt-d-s2-2","dzt-d-s2-3","dzt-d-s2-4","dzt-d-A-0","dzt-d-A-1","dzt-d-A-2","dzt-d-A-3","dzt-d-A-4","dzt-d-B-0","dzt-d-B-1","dzt-d-B-2","dzt-d-B-3","dzt-d-B-4","dzt-d-C-0","dzt-d-C-1","dzt-d-C-2","dzt-d-C-3","dzt-d-C-4"],"notes":["dzt-n-s1","dzt-n-s2","dzt-n-A","dzt-n-B","dzt-n-C"],"statuses":["da-status-trial","da-status-trial-t-what","da-status-trial-t-dirs","da-status-trial-t-process","da-status-trial-t-comp","da-status-trial-t-etudes","da-status-trial-t-poster","da-status-trial-t-ui","da-status-trial-t-gr","da-status-trial-t-web","da-status-trial-t-diary","da-status-c0","da-status-c0-c0-design","da-status-c0-c0-jobs","da-status-c0-c0-process","da-status-c0-c0-eye","da-status-c1","da-status-c1-c1-gestalt","da-status-c1-c1-balance","da-status-c1-c1-space","da-status-c1-c1-form","da-status-c1-c1-quiz","da-status-c1-c1-etudes","da-status-c2","da-status-c2-t1","da-status-c2-t2","da-status-c2-t3","da-status-c2-t4","da-status-c2-t5","da-status-c2-t6","da-status-c2-t7","da-status-c2-t8","da-status-c2-prak"]};
+const GROUPS = {"trial":["dzt-1a","dzt-1b","dzt-1c","dzt-1d","dzt-2p1","dzt-2p2","dzt-2p3","dzt-2p4","dzt-2p5","dzt-2p6","dzt-2p7","dzt-2p8","dzt-2a","dzt-2s2","dzt-2s3","dzt-2e","dzt-aA1","dzt-aA2","dzt-aA6","dzt-aB1","dzt-aB2","dzt-aB6","dzt-aC1","dzt-aC2","dzt-aC5"],"c0":["dz-0-1-2","dz-0-1-3","dz-0-2-3","dz-0-3-1","dz-0-3-2","dz-0-3-3","dz-0-4-2","dz-0-4-1"],"c1":["dz-1-1-1","dz-1-1-2","dz-1-1-3","dz-1-2-1","dz-1-2-2","dz-1-2-3","dz-1-3-1","dz-1-3-2","dz-1-3-3","dz-1-g-1","dz-1-g-2","dz-1-g-3","dz-1-g-4","dz-1-g-5","dz-1-4-1","dz-1-4-2","dz-1-4-3"],"c2":["g2-p-1","g2-p-2","g2-p-3","g2-p-4","g2-p-5","g2-p-6","g2-p-7","g2-p-8","g2-p-9","g2-p-10","g2-p-11"]};
+const allowed = new Map();
+KEYS.check.forEach(k => allowed.set(k, v => v === "0" || v === "1"));
+KEYS.range.forEach(k => allowed.set(k, v => /^[0-5]$/.test(v)));
+KEYS.notes.forEach(k => allowed.set(k, v => v.length <= 100000));
+KEYS.statuses.forEach(k => allowed.set(k, v => ["done","new","review","todo"].includes(v)));
+const message = document.getElementById("backup-message");
+const panel = document.getElementById("import-panel");
+const fileInput = document.getElementById("backup-file");
+const overwrite = document.getElementById("overwrite");
+let pending = null;
+const say = (value) => { message.textContent = value; };
+function read(k) { return localStorage.getItem(k); }
+function refresh() {
+  document.querySelectorAll("[data-status]").forEach(select => {
+    const value = read("da-status-" + select.dataset.status);
+    select.value = ["done","new","review","todo"].includes(value) ? value : "";
+  });
+  document.querySelectorAll("[data-checks]").forEach(el => {
+    const keys = GROUPS[el.dataset.checks];
+    const completed = keys.filter(k => read(k) === "1").length;
+    el.textContent = "Практика: " + completed + " из " + keys.length;
+  });
+}
+function tryRefresh() {
+  try { refresh(); }
+  catch { say("Локальное хранилище недоступно. Отметки не будут сохранены."); }
+}
+document.querySelectorAll("[data-status]").forEach(select => {
+  select.addEventListener("change", () => {
+    const key = "da-status-" + select.dataset.status;
+    try {
+      if (select.value) localStorage.setItem(key, select.value);
+      else localStorage.removeItem(key);
+      say("Отметка сохранена в этом браузере.");
+    } catch { say("Не получилось сохранить отметку."); tryRefresh(); }
+  });
+});
+function snapshot() {
+  const data = {};
+  for (const key of allowed.keys()) {
+    const value = read(key);
+    if (value !== null) data[key] = value;
+  }
+  return { format: "design-academy-progress", version: 1, createdAt: new Date().toISOString(), data };
+}
+function validate(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input) ||
+      input.format !== "design-academy-progress" || input.version !== 1 ||
+      !input.data || typeof input.data !== "object" || Array.isArray(input.data)) {
+    throw new Error("Нужен JSON-архив прогресса Design Academy версии 1.");
+  }
+  const entries = Object.entries(input.data);
+  for (const [key, value] of entries) {
+    if (!allowed.has(key) || typeof value !== "string" || !allowed.get(key)(value)) {
+      throw new Error("Архив содержит неподдерживаемые ключи или значения. Ничего не импортировано.");
+    }
+  }
+  return entries;
+}
+function inspect(entries) {
+  let added = 0, conflict = 0, same = 0;
+  for (const [key,value] of entries) {
+    const existing = read(key);
+    if (existing === null) added++;
+    else if (existing === value) same++;
+    else conflict++;
+  }
+  return { added, conflict, same };
+}
+function importEntries(entries, replace) {
+  const writes = entries.filter(([key,value]) => {
+    const existing = read(key);
+    return existing === null || (replace && existing !== value);
+  });
+  const previous = writes.map(([key]) => [key,read(key)]);
+  let committed = 0;
+  try {
+    for (const [key,value] of writes) { localStorage.setItem(key,value); committed++; }
+  } catch (error) {
+    let rollbackOk = true;
+    for (const [key,value] of previous.slice(0,committed).reverse()) {
+      try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key,value); }
+      catch { rollbackOk = false; }
+    }
+    throw new Error(rollbackOk ? "Импорт не выполнен. Прежние записи восстановлены." : "Импорт прерван. Восстановить все записи не удалось; используй резервную копию.");
+  }
+  return writes.length;
+}
+document.getElementById("export-progress").addEventListener("click", () => {
+  try {
+    const archive = snapshot();
+    const blob = new Blob([JSON.stringify(archive,null,2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "design-academy-progress-" + new Date().toISOString().slice(0,10) + ".json";
+    link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say("Экспорт подготовлен: " + Object.keys(archive.data).length + " записей. Файл содержит личные заметки, не публикуй его.");
+  } catch { say("Не удалось подготовить файл. Проверь доступ к локальному хранилищу."); }
+});
+document.getElementById("choose-file").addEventListener("click", () => {
+  fileInput.value = ""; fileInput.click();
+});
+fileInput.addEventListener("change", async () => {
+  pending = null; panel.hidden = true; overwrite.checked = false;
+  const file = fileInput.files[0]; if (!file) return;
+  try {
+    if (file.size > 3000000) throw new Error("Файл слишком большой для архива курса.");
+    const entries = validate(JSON.parse(await file.text()));
+    const info = inspect(entries);
+    pending = entries;
+    document.getElementById("import-info").textContent = "Новые записи: " + info.added + ". Отличающиеся: " + info.conflict + ". Совпадающие: " + info.same + ".";
+    panel.hidden = false; say("Файл проверен. Выбери способ импорта.");
+  } catch (error) { say("Не удалось прочитать архив: " + error.message); }
+});
+document.getElementById("confirm-import").addEventListener("click", () => {
+  if (!pending) return;
+  try {
+    const count = importEntries(pending, overwrite.checked);
+    pending = null; panel.hidden = true; overwrite.checked = false;
+    tryRefresh(); say("Импорт завершён: записано " + count + ". Записи, отсутствующие в архиве, сохранены.");
+  } catch (error) { say(error.message); }
+});
+document.getElementById("cancel-import").addEventListener("click", () => {
+  pending = null; panel.hidden = true; overwrite.checked = false; say("Импорт отменён. Прогресс не изменён.");
+});
+window.addEventListener("storage", tryRefresh);
+window.addEventListener("pageshow", tryRefresh);
+tryRefresh();
+})();
+</script>
 </body>
 </html>
