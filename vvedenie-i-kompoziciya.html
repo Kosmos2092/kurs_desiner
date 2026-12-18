@@ -190,6 +190,29 @@ dl.gloss{margin:16px 0}
 dl.gloss dt{font-weight:700;margin-top:16px;scroll-margin-top:16px;padding:2px 8px;margin-left:-8px;border-radius:6px}
 dl.gloss dt:target{background:var(--tint)}
 dl.gloss dd{margin:2px 0 0 0}
+
+/* Реальные примеры — наглядные дополнения к теории */
+.real-news{margin:18px 0 24px;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--card);font-size:15px}
+.real-news strong{display:block;color:var(--ink);margin-bottom:4px}
+.real-news a{display:inline-block;margin:3px 14px 3px 0;font-weight:600}
+.real-example{scroll-margin-top:24px;margin:26px 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);min-width:0}
+.real-example h4{font-size:19px;margin:0 0 14px;line-height:1.35}
+.real-example .real-row{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.real-example .real-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.real-example figure{margin:0;min-width:0}
+.real-example .real-image-link{display:block;background:var(--demo);border-radius:8px;overflow:hidden;text-align:center;padding:8px}
+.real-example img{display:block;width:100%;height:auto;max-height:490px;object-fit:contain;object-position:center;margin:0 auto}
+.real-example figcaption{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
+.real-example figcaption strong{color:var(--ink);font-size:14px}
+.real-example .real-analysis p{margin:0 0 12px}
+.real-example .real-analysis ul{margin:8px 0 12px;padding-left:22px}
+.real-example .real-question{margin:12px 0 0;padding:10px 12px;background:var(--tint);border-radius:8px;font-size:15px}
+.real-example a:focus-visible,.real-news a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:680px){
+  .real-example{padding:14px}
+  .real-example .real-row,.real-example .real-pair{grid-template-columns:minmax(0,1fr);gap:14px}
+  .real-example img{max-height:460px}
+}
 </style>
 </head>
 <body>
@@ -479,6 +502,8 @@ dl.gloss dd{margin:2px 0 0 0}
 <section class="chapter" id="c1">
 <div class="chapter-num">ГЛАВА 1</div>
 <h2>Композиция и работа с формой</h2>
+<aside class="real-news"><strong>Что нового для тебя · реальные работы</strong>Если теория знакома, можно перейти сразу к визуальным разборам. Задания и отметки остались прежними.<br><a href="#c1-real-balance">Баланс — Тулуз-Лотрек</a><a href="#c1-real-space">Пустота — NASA/JPL</a><a href="#c1-real-form">Форма и группировка — Баухаус</a></aside>
+
 <p>Композиция — это расположение элементов относительно друг друга и формата. Хорошая композиция без единого слова сообщает: что связано, что главное, куда смотреть дальше. Начнём с того, как мозг вообще собирает картинку из отдельных кусков.</p>
 
 <!-- 1.1 -->
@@ -611,6 +636,8 @@ dl.gloss dd{margin:2px 0 0 0}
   <label><input type="checkbox" data-k="1-1-2"> Найди экран, где группировка сломана (отступы одинаковые или подпись непонятно к чему относится). Перерисуй его в Figma с исправлением.</label>
   <label><input type="checkbox" data-k="1-1-3"> Сделай эксперимент «Общая область: экран настроек».</label>
 </div>
+<p class="note">Хочешь увидеть сходство и непрерывность на настоящей афише? <a href="#c1-real-form">Разбор работы Йоста Шмидта</a> в пункте 1.4.</p>
+
 </section>
 
 <!-- 1.2 -->
@@ -702,6 +729,14 @@ dl.gloss dd{margin:2px 0 0 0}
   <label><input type="checkbox" data-k="1-2-2"> Сделай одну и ту же обложку (заголовок, подзаголовок, одна фигура) в двух вариантах: симметрия и уравновешенная асимметрия. Подпиши, какое настроение у каждой.</label>
   <label><input type="checkbox" data-k="1-2-3"> Найди три афиши или обложки с намеренным дисбалансом и объясни, зачем он там.</label>
 </div>
+<aside class="real-example" id="c1-real-balance" aria-labelledby="c1-real-balance-title">
+<h4 id="c1-real-balance-title">Реальная афиша: баланс без симметрии</h4>
+<div class="real-row"><figure>
+<a class="real-image-link" href="https://upload.wikimedia.org/wikipedia/commons/2/21/Lautrec_jane_avril_at_the_jardin_de_paris_%28poster%29_1893.jpg" target="_blank" rel="noopener noreferrer" aria-label="Открыть в полном размере: Анри де Тулуз-Лотрек · Jane Avril, 1893"><img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Lautrec_jane_avril_at_the_jardin_de_paris_%28poster%29_1893.jpg" width="784" height="1096" alt="Афиша с танцовщицей в жёлто-оранжевом платье, крупным чёрным контуром контрабаса и надписью вверху." loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<figcaption><strong>Анри де Тулуз-Лотрек · Jane Avril, 1893</strong><br>Афиша выступления в Jardin de Paris. Общественное достояние.<br><a href="https://www.metmuseum.org/art/collection/search/333993" target="_blank" rel="noopener noreferrer">The Met — контекст работы</a> · <a href="https://commons.wikimedia.org/wiki/File:Lautrec_jane_avril_at_the_jardin_de_paris_(poster)_1893.jpg" target="_blank" rel="noopener noreferrer">Изображение и права</a></figcaption>
+</figure><div class="real-analysis"><p><b>Что видно.</b> Лёгкая фигура танцовщицы слева противопоставлена крупному тёмному контуру инструмента справа. Края объекта намеренно обрезаны, а изгибы направляют взгляд внутрь листа.</p><p><b>Почему работает.</b> Размер — не единственный источник веса. Чёрная форма контрастна и тяжела; танцовщица выделяется цветом, движением и смыслом. Асимметрия передаёт энергию выступления.</p><p class="real-question"><b>Разбери сама:</b> какая сторона кажется тяжелее? Как изменится ощущение движения, если поставить танцовщицу точно в центр?</p></div></div>
+</aside>
+
 </section>
 
 <!-- 1.3 -->
@@ -772,6 +807,14 @@ dl.gloss dd{margin:2px 0 0 0}
   <label><input type="checkbox" data-k="1-3-2"> Сделай эксперимент с тремя вариантами карточки и выбери лучший с объяснением.</label>
   <label><input type="checkbox" data-k="1-3-3"> Возьми перегруженный экран (скриншот любого сайта) и перерисуй, убирая лишнее и перераспределяя отступы. Ничего не добавляй.</label>
 </div>
+<aside class="real-example" id="c1-real-space" aria-labelledby="c1-real-space-title">
+<h4 id="c1-real-space-title">Реальная афиша: воздух создаёт настроение</h4>
+<div class="real-row"><figure>
+<a class="real-image-link" href="https://d2pn8kiwq2w21t.cloudfront.net/original_images/kepler16b.jpg" target="_blank" rel="noopener noreferrer" aria-label="Открыть в полном размере: Kepler-16b · Visions of the Future"><img src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/kepler16b.jpg" width="6000" height="9000" alt="Два человека на тёмно-синей поверхности планеты, две светящиеся звезды у горизонта, большое тёмное небо и заголовок наверху." loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<figcaption><strong>Kepler-16b · Visions of the Future</strong><br>NASA/JPL, серия научно-популярных афиш. Courtesy NASA/JPL-Caltech.<br><a href="https://www.jpl.nasa.gov/images/kepler-16b-jpl-travel-poster/" target="_blank" rel="noopener noreferrer">Оригинал NASA/JPL</a> · <a href="https://www.jpl.nasa.gov/jpl-image-use-policy/" target="_blank" rel="noopener noreferrer">Условия использования</a></figcaption>
+</figure><div class="real-analysis"><p><b>Что видно.</b> Большая спокойная область неба окружает маленькие фигуры и светящиеся звёзды. Текст расположен вверху, где фон сравнительно однороден.</p><p><b>Почему работает.</b> Пустое пространство не обязано быть белым. Здесь оно делает героев маленькими относительно космоса, отделяет текст от иллюстрации и подчёркивает масштаб.</p><p class="real-question"><b>Разбери сама:</b> что потеряет афиша, если увеличить людей в два раза или заполнить небо декоративными звёздами?</p></div></div>
+</aside>
+
 </section>
 
 <!-- 1.4 -->
@@ -978,6 +1021,14 @@ dl.gloss dd{margin:2px 0 0 0}
   <label><input type="checkbox" data-k="1-4-2"> Придумай шкалу радиусов из трёх значений для своего вымышленного проекта из брифа и объясни, почему такой характер.</label>
   <label><input type="checkbox" data-k="1-4-3"> Сделай все три эксперимента с формами.</label>
 </div>
+
+<aside class="real-example" id="c1-real-form" aria-labelledby="c1-real-form-title">
+<h4 id="c1-real-form-title">Реальная афиша: формы говорят на одном языке</h4>
+<div class="real-row"><figure>
+<a class="real-image-link" href="https://upload.wikimedia.org/wikipedia/commons/b/bc/Joost_Schmidt_Bauhausausstellung_1923.jpg" target="_blank" rel="noopener noreferrer" aria-label="Открыть в полном размере: Йост Шмидт · Bauhausausstellung, 1923"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Joost_Schmidt_Bauhausausstellung_1923.jpg" width="409" height="530" alt="Красно-чёрная геометрическая композиция: круг, профиль лица, прямоугольники, линии и текст вдоль диагональных осей." loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<figcaption><strong>Йост Шмидт · Bauhausausstellung, 1923</strong><br>Афиша выставки Баухауса. Общественное достояние.<br><a href="https://commons.wikimedia.org/wiki/File:Joost_Schmidt_Bauhausausstellung_1923.jpg" target="_blank" rel="noopener noreferrer">Архив изображения и права</a></figcaption>
+</figure><div class="real-analysis"><p><b>Что видно.</b> Профиль человека складывается из круга, прямых углов и прямоугольных деталей. Красные акценты повторяются, а диагонали соединяют форму с надписями.</p><p><b>Почему работает.</b> Общий геометрический язык связывает разные элементы; поворот и смещение нарушают покой. Близость, сходство и направление помогают увидеть целое, а не набор деталей.</p><p class="real-question"><b>Разбери сама:</b> найди три повторяющиеся формы. Что изменится, если одну из прямых заменить свободной волнистой линией?</p></div></div>
+</aside>
 </section>
 
 <!-- квиз -->
